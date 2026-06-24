@@ -1,0 +1,389 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0d0d0d;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+.center-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tagline {
+  color: #aaa;
+  font-size: 1.05rem;
+  text-align: center;
+  max-width: 320px;
+}
+
+.btn-primary {
+  background: #1db954;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+.btn-primary:hover { background: #1ed760; transform: scale(1.03); }
+
+.btn-secondary {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: #333; }
+
+.onboarding h1 {
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.onboarding p {
+  color: #aaa;
+  text-align: center;
+  max-width: 360px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.search-row input {
+  flex: 1;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 50px;
+  padding: 12px 18px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+.search-row input:focus { border-color: #1db954; }
+
+.search-results {
+  list-style: none;
+  width: 100%;
+  max-width: 420px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+}
+
+.search-results li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.search-results li:hover { background: #252525; }
+
+.search-results img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.track-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.artist-name {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.seed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 420px;
+}
+
+.seed-list p {
+  color: #888;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.seed-chip {
+  background: #1db954;
+  color: #000;
+  border-radius: 50px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seed-chip button {
+  background: none;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.swipe-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 16px 32px;
+}
+
+.swipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px 4px 12px;
+}
+
+.logo-small {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.liked-count {
+  font-size: 0.95rem;
+  color: #aaa;
+}
+
+.card-stack {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: 520px;
+  flex-shrink: 0;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1a1a1a;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-behind {
+  transform: scale(0.95) translateY(12px);
+  z-index: 1;
+  filter: brightness(0.6);
+}
+
+.card-front {
+  z-index: 2;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.card-front:active { cursor: grabbing; }
+
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 60px 20px 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.88));
+}
+
+.card-track {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card-artist {
+  font-size: 1rem;
+  color: #ccc;
+  margin-top: 4px;
+}
+
+.card-album {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+.empty-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  z-index: 2;
+}
+
+.stamp {
+  position: absolute;
+  top: 28px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  border: 4px solid;
+  border-radius: 8px;
+  padding: 6px 14px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.stamp.like {
+  left: 20px;
+  color: #1db954;
+  border-color: #1db954;
+  transform: rotate(-15deg);
+}
+
+.stamp.nope {
+  right: 20px;
+  color: #e74c3c;
+  border-color: #e74c3c;
+  transform: rotate(15deg);
+}
+
+.swipe-buttons {
+  display: flex;
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.btn-nope, .btn-like {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nope {
+  background: #1a1a1a;
+  color: #e74c3c;
+  box-shadow: 0 4px 16px rgba(231,76,60,0.3);
+}
+.btn-nope:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(231,76,60,0.5); }
+
+.btn-like {
+  background: #1a1a1a;
+  color: #1db954;
+  box-shadow: 0 4px 16px rgba(29,185,84,0.3);
+}
+.btn-like:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(29,185,84,0.5); }
+
+.player-status {
+  color: #555;
+  font-size: 0.8rem;
+  margin-top: 16px;
+}
+
+.card-listeners {
+  font-size: 0.75rem;
+  color: #1db954;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.btn-finish {
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-finish:hover { border-color: #fff; color: #fff; }
+
+/* ---- Results screen ---- */
+.results h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.liked-list {
+  list-style: none;
+  width: 100%;
+  max-width: 420px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: #1a1a1a;
+  border-radius: 12px;
+  border: 1px solid #2a2a2a;
+}
+
+.liked-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #222;
+}
+.liked-list li:last-child { border-bottom: none; }
+
+.liked-list img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+a.btn-primary {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
