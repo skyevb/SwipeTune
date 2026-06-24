@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   login, exchangeCode, searchTracks, getTopTracks, getTopArtists,
   getDiscoveryQueue, pausePlayback, getMyProfile, createPlaylist, addTracksToPlaylist,
-  type ArtistInfo,
+  type ArtistInfo, type DiscoveryResult,
 } from './spotify';
 import { useSpotifyPlayer } from './useSpotifyPlayer';
 import './App.css';
@@ -59,7 +59,7 @@ export default function App() {
 
   useEffect(() => {
     if (phase !== 'swiping' || !token || queue.length > 3 || seedArtistIds.length === 0) return;
-    getDiscoveryQueue(seedArtistIds, token, seedArtistNames).then(({ tracks, artistInfoMap: newMap }) => {
+    getDiscoveryQueue(seedArtistIds, token, seedArtistNames).then(({ tracks, artistInfoMap: newMap }: DiscoveryResult) => {
       setArtistInfoMap((m) => new Map([...m, ...newMap]));
       setQueue((q) => [...q, ...tracks.filter((t: Track) => !q.find((x: Track) => x.id === t.id) && !allSeen.find((x) => x.id === t.id))]);
     });
@@ -93,7 +93,7 @@ export default function App() {
           artistNames = topTracks.map((t: any) => t.artists[0]?.name).filter(Boolean);
         }
       }
-      const { tracks, artistInfoMap: infoMap } = await getDiscoveryQueue(artistIds.slice(0, 5), token, artistNames.slice(0, 3));
+      const { tracks, artistInfoMap: infoMap }: DiscoveryResult = await getDiscoveryQueue(artistIds.slice(0, 5), token, artistNames.slice(0, 3));
       setSeedArtistIds(artistIds.slice(0, 5));
       setSeedArtistNames(artistNames.slice(0, 3));
       setArtistInfoMap(infoMap);

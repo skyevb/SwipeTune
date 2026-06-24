@@ -165,16 +165,9 @@ async function getSimilarArtistsFromLastFm(artistName: string): Promise<string[]
   return (data.similarartists?.artist ?? []).map((a: any) => a.name);
 }
 
-async function searchArtistOnSpotify(name: string, token: string): Promise<string | null> {
-  const res = await fetch(
-    `https://api.spotify.com/v1/search?q=${encodeURIComponent(name)}&type=artist&limit=1`,
-    { headers: { Authorization: `Bearer ${token}` } }
-  );
-  const data = await res.json();
-  return data.artists?.items?.[0]?.id ?? null;
-}
+export type DiscoveryResult = { tracks: any[]; artistInfoMap: Map<string, ArtistInfo> };
 
-export async function getDiscoveryQueue(seedArtistIds: string[], token: string, seedArtistNames: string[] = []): Promise<any[]> {
+export async function getDiscoveryQueue(seedArtistIds: string[], token: string, seedArtistNames: string[] = []): Promise<DiscoveryResult> {
   const seen = new Set<string>();
   const candidates: any[] = [];
   const knownArtistIds = new Set(seedArtistIds);
@@ -214,7 +207,7 @@ export async function getDiscoveryQueue(seedArtistIds: string[], token: string, 
     }
   }
 
-  console.log('[discovery] similar artists from Last.fm:', [...similarNames].size);
+  console.log('[discovery] similar artists from Last.fm:', similarNames.size);
 
   // Search tracks by each similar artist name (search API works; top-tracks is 403 in dev mode)
   for (const name of similarNames) {
