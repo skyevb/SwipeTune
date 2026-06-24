@@ -1,7 +1,7 @@
 const CLIENT_ID = '72ad5bd7ff8e4aa0b17c7cd0ac9a6431';
 const LASTFM_KEY = '10aadb2c5ef2dbe541a806bfbc04d62a';
 const REDIRECT_URI = typeof window !== 'undefined' && window.location.hostname !== '127.0.0.1'
-  ? 'https://swipe-tune-nmxmp61hj-skyevbs-projects.vercel.app/callback'
+  ? 'https://swipe-tune.vercel.app/callback'
   : 'http://127.0.0.1:5173/callback';
 const SCOPES = [
   'streaming',
